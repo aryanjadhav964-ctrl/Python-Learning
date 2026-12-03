@@ -81,3 +81,27 @@ def testing_filter_method():
 
 
 # 3rd and 4th - ("Custome string joiner" and "Second largest number") remaining  
+
+## 4th : The second largest number
+
+def second_largest(*args):
+
+    if len(args) < 2:
+        return None
+
+    largest = float('-inf')
+    secondLargest = float('-inf')
+
+    for num in args:
+        if num > largest:
+            secondLargest = largest
+            largest = num
+        elif secondLargest < num and largest != num:
+            secondLargest = num
+
+    if secondLargest == float('-inf'):
+        return None
+
+    return secondLargest
+
+print(f"Second largest number is : {second_largest(1,22,88, 23, 0, 90, 99)}")
